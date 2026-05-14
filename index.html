@@ -292,6 +292,28 @@ a.tv-link:hover{text-decoration:underline;}
     <div class="inner-card"><h4><i class="ti ti-chart-bar"></i>Winrate par paire</h4><div id="d-pair-perf"><p style="font-size:12px;color:var(--t3)">Pas encore de données.</p></div></div>
   </div>
 
+  <!-- GESTION DES PAIRES -->
+  <div class="two-col" style="margin-bottom:20px">
+    <div class="inner-card">
+      <h4><i class="ti ti-currency-dollar"></i>Mes paires de trading</h4>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input type="text" id="new-pair-input" placeholder="Ex: XAU/USD, BTC/USD..." style="flex:1;text-transform:uppercase" onkeydown="if(event.key==='Enter')addPairFromInput()">
+        <button class="btn btn-pri btn-sm" onclick="addPairFromInput()"><i class="ti ti-plus"></i>Ajouter</button>
+      </div>
+      <div id="pairs-list"></div>
+    </div>
+    <div class="inner-card"><h4><i class="ti ti-info-circle"></i>Comment ça marche</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+        <div class="rule"><span class="rule-num">→</span>Tape le nom de ta paire (ex: XAU/USD) dans le champ à gauche</div>
+        <div class="rule"><span class="rule-num">→</span>Appuie sur Entrée ou clique Ajouter</div>
+        <div class="rule"><span class="rule-num">→</span>La paire apparaît automatiquement dans tous les menus du journal</div>
+        <div class="rule"><span class="rule-num">→</span>Elle est sauvegardée pour toujours dans ton navigateur</div>
+        <div class="rule"><span class="rule-num">→</span>Les paires "défaut" ne peuvent pas être supprimées</div>
+        <div class="rule"><span class="rule-num">→</span>Tes paires custom survivent aux mises à jour du journal</div>
+      </div>
+    </div>
+  </div>
+
   <div class="sec"><span class="sec-title">Derniers trades</span><button class="btn btn-pri btn-sm" onclick="openT()"><i class="ti ti-plus"></i>Nouveau trade</button></div>
   <div class="card"><div class="tbl-wrap"><table>
     <thead><tr><th>Date</th><th>Paire</th><th>Sens</th><th>Qualité</th><th>R:R</th><th>Résultat</th><th>P&L</th><th>Plan</th></tr></thead>
@@ -303,7 +325,7 @@ a.tv-link:hover{text-decoration:underline;}
 <div class="page" id="p-reel">
   <div class="bar">
     <div class="bar-left">
-      <select style="width:auto" id="f-pair" onchange="renderTrades()"><option value="">Toutes paires</option><option>EUR/USD</option><option>AUD/USD</option><option>USD/CAD</option><option>GBP/USD</option><option>USD/JPY</option><option>NZD/USD</option></select>
+      <select style="width:auto" id="f-pair" onchange="renderTrades()"><option value="">Toutes paires</option></select>
       <select style="width:auto" id="f-res" onchange="renderTrades()"><option value="">Tous résultats</option><option>TP</option><option>SL</option><option>BE</option></select>
       <select style="width:auto" id="f-qual" onchange="renderTrades()"><option value="">Toutes qualités</option><option>A+</option><option>A</option><option>B</option></select>
     </div>
@@ -485,7 +507,7 @@ a.tv-link:hover{text-decoration:underline;}
       </div>
       <div class="fg">
         <div class="fgrp"><label>Date &amp; heure</label><input type="datetime-local" id="t-dt"></div>
-        <div class="fgrp"><label>Paire</label><select id="t-pair"><option>EUR/USD</option><option>AUD/USD</option><option>USD/CAD</option><option>GBP/USD</option><option>USD/JPY</option><option>NZD/USD</option><option>GBP/CAD</option><option>Autre</option></select></div>
+        <div class="fgrp"><label>Paire</label><select id="t-pair"></select></div>
         <div class="fgrp"><label>Sens</label><select id="t-dir"><option value="buy">Achat</option><option value="sell">Vente</option></select></div>
         <div class="fgrp"><label>Session</label><select id="t-sess"><option>Londres</option><option>New York</option><option>Asie</option><option>Overlap</option></select></div>
         <div class="fgrp"><label>Qualité du setup</label><select id="t-qual"><option value="A+">A+ — 3 confirmations + UT alignées</option><option value="A">A — 3 confirmations, contre H4</option><option value="B">B — Doute, risque réduit</option></select></div>
@@ -525,7 +547,7 @@ a.tv-link:hover{text-decoration:underline;}
     <div class="modal-body">
       <div class="fg">
         <div class="fgrp"><label>Date</label><input type="datetime-local" id="a-dt"></div>
-        <div class="fgrp"><label>Paire</label><select id="a-pair"><option>EUR/USD</option><option>AUD/USD</option><option>USD/CAD</option><option>GBP/USD</option><option>USD/JPY</option><option>NZD/USD</option><option>GBP/CAD</option></select></div>
+        <div class="fgrp"><label>Paire</label><select id="a-pair"></select></div>
         <div class="fgrp"><label>Sens prévu</label><select id="a-dir"><option value="buy">Achat</option><option value="sell">Vente</option></select></div>
         <div class="fgrp"><label>Qualité estimée</label><select id="a-qual"><option value="A+">A+</option><option value="A">A</option><option value="B">B</option></select></div>
         <div class="fgrp"><label>Raison non prise</label><select id="a-cat"><option value="contrainte">Contrainte externe</option><option value="choix">Choix actif</option><option value="doute">Doute / hésitation</option><option value="regle">Règle respectée</option></select></div>
@@ -553,7 +575,7 @@ a.tv-link:hover{text-decoration:underline;}
     <div class="modal-body">
       <div class="fg">
         <div class="fgrp"><label>Date du setup</label><input type="date" id="b-dt"></div>
-        <div class="fgrp"><label>Paire</label><select id="b-pair"><option>EUR/USD</option><option>AUD/USD</option><option>USD/CAD</option><option>GBP/USD</option><option>USD/JPY</option><option>NZD/USD</option></select></div>
+        <div class="fgrp"><label>Paire</label><select id="b-pair"></select></div>
         <div class="fgrp"><label>Sens</label><select id="b-dir"><option value="buy">Achat</option><option value="sell">Vente</option></select></div>
         <div class="fgrp"><label>Biais H4</label><select id="b-h4"><option value="align">Aligné</option><option value="contre">Contre-tendance</option><option value="range">Range</option></select></div>
         <div class="fgrp"><label>Confirmations</label><select id="b-conf"><option value="3/3">3/3 — Trendline + BOS + EMA</option><option value="3/3+">3/3+ — Toutes UT alignées</option><option value="2/3">2/3 — Deux confirmations</option></select></div>
@@ -577,6 +599,69 @@ let anas   = JSON.parse(localStorage.getItem('tlp_anas')   || '[]');
 let bts    = JSON.parse(localStorage.getItem('tlp_bts')    || '[]');
 let editId = null;
 
+// Paires par défaut + paires personnalisées sauvegardées
+const DEFAULT_PAIRS = ['EUR/USD','AUD/USD','USD/CAD','GBP/USD','USD/JPY','NZD/USD','GBP/CAD','EUR/GBP','EUR/JPY','GBP/JPY','USD/CHF','AUD/JPY'];
+let customPairs = JSON.parse(localStorage.getItem('tlp_pairs') || '[]');
+
+function getAllPairs() {
+  const all = [...DEFAULT_PAIRS, ...customPairs];
+  return [...new Set(all)].sort();
+}
+
+function addCustomPair(pair) {
+  const p = pair.trim().toUpperCase();
+  if (!p) return false;
+  if (getAllPairs().includes(p)) return false;
+  customPairs.push(p);
+  localStorage.setItem('tlp_pairs', JSON.stringify(customPairs));
+  return true;
+}
+
+function removeCustomPair(pair) {
+  customPairs = customPairs.filter(p => p !== pair);
+  localStorage.setItem('tlp_pairs', JSON.stringify(customPairs));
+}
+
+function populatePairSelects(selectedValue) {
+  const pairs = getAllPairs();
+  const selects = ['t-pair','a-pair','b-pair'];
+  selects.forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const cur = selectedValue !== undefined ? selectedValue : sel.value;
+    sel.innerHTML = pairs.map(p => `<option value="${p}"${p === cur ? ' selected' : ''}>${p}</option>`).join('');
+  });
+  // Filtre paires
+  const fp = document.getElementById('f-pair');
+  if (fp) {
+    const cur = fp.value;
+    fp.innerHTML = '<option value="">Toutes paires</option>' + pairs.map(p => `<option value="${p}"${p === cur ? ' selected' : ''}>${p}</option>`).join('');
+  }
+  renderPairsManager();
+}
+
+function renderPairsManager() {
+  const container = document.getElementById('pairs-list');
+  if (!container) return;
+  const pairs = getAllPairs();
+  container.innerHTML = pairs.map(p => {
+    const isDefault = DEFAULT_PAIRS.includes(p);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg2);border-radius:var(--r8);border:1px solid var(--line);margin-bottom:5px;">
+      <span class="mono" style="font-size:12px">${p}</span>
+      ${isDefault
+        ? '<span style="font-size:10px;color:var(--t3);font-family:var(--fm)">défaut</span>'
+        : `<button class="btn btn-sm btn-del" onclick="removePair('${p}')"><i class="ti ti-trash"></i></button>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function removePair(pair) {
+  if (!confirm(`Supprimer la paire ${pair} ?`)) return;
+  removeCustomPair(pair);
+  populatePairSelects();
+}
+
 const save = () => {
   localStorage.setItem('tlp_trades', JSON.stringify(trades));
   localStorage.setItem('tlp_anas',   JSON.stringify(anas));
@@ -585,6 +670,23 @@ const save = () => {
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const MONTHS_SHORT = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'];
+
+function addPairFromInput() {
+  const input = document.getElementById('new-pair-input');
+  const val = input.value.trim().toUpperCase();
+  if (!val) return;
+  if (!val.includes('/')) {
+    alert('Format invalide. Utilise le format XXX/YYY (ex: XAU/USD)');
+    return;
+  }
+  if (addCustomPair(val)) {
+    input.value = '';
+    populatePairSelects();
+  } else {
+    alert('Cette paire existe déjà dans ta liste.');
+    input.value = '';
+  }
+}
 
 function goto(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
@@ -712,19 +814,15 @@ function nowDT() {
 function openT(id) {
   editId = id || null;
   resetChk();
+  populatePairSelects();
   if (id) { const t = trades.find(x => x.id === id); if (t) fillT(t); document.getElementById('m-trade-title').textContent = 'Modifier le trade'; }
   else { clearT(); document.getElementById('m-trade-title').textContent = 'Nouveau trade'; }
   document.getElementById('m-trade').classList.add('on');
 }
 
-function openA() {
-  document.getElementById('a-dt').value = nowDT();
-  ['a-pair','a-dir','a-qual','a-cat','a-res'].forEach(id => { document.getElementById(id).selectedIndex = 0; });
-  ['a-rrt','a-en','a-sl','a-tp','a-rrr','a-link','a-notes','a-lesson'].forEach(id => { document.getElementById(id).value = ''; });
-  document.getElementById('m-ana').classList.add('on');
-}
 
 function openBT() {
+  populatePairSelects();
   document.getElementById('b-dt').value = new Date().toISOString().slice(0,10);
   ['b-pair','b-dir','b-h4','b-conf','b-qual','b-res','b-plan'].forEach(id => { document.getElementById(id).selectedIndex = 0; });
   ['b-rrt','b-rrr','b-notes','b-lesson'].forEach(id => { document.getElementById(id).value = ''; });
@@ -809,9 +907,47 @@ function delT(id) {
   save(); populateYearSelects(); renderTrades(); renderDash();
 }
 
+function openA(id) {
+  editId = id || null;
+  populatePairSelects();
+  if (id) {
+    const a = anas.find(x => x.id === id);
+    if (a) fillA(a);
+    document.querySelector('#m-ana .modal-title').textContent = 'Modifier l\'analyse';
+  } else {
+    clearA();
+    document.querySelector('#m-ana .modal-title').textContent = 'Analyse non prise — Forward test';
+  }
+  document.getElementById('m-ana').classList.add('on');
+}
+
+function clearA() {
+  document.getElementById('a-dt').value = nowDT();
+  ['a-pair','a-dir','a-qual','a-cat','a-res'].forEach(id => { document.getElementById(id).selectedIndex = 0; });
+  ['a-rrt','a-en','a-sl','a-tp','a-rrr','a-link','a-notes','a-lesson'].forEach(id => { document.getElementById(id).value = ''; });
+}
+
+function fillA(a) {
+  document.getElementById('a-dt').value = a.date || '';
+  document.getElementById('a-pair').value = a.pair || '';
+  document.getElementById('a-dir').value = a.dir || 'buy';
+  document.getElementById('a-qual').value = a.qual || 'A+';
+  document.getElementById('a-cat').value = a.cat || 'contrainte';
+  document.getElementById('a-rrt').value = a.rrt || '';
+  document.getElementById('a-en').value = a.en || '';
+  document.getElementById('a-sl').value = a.sl || '';
+  document.getElementById('a-tp').value = a.tp || '';
+  document.getElementById('a-rrr').value = a.rrr || '';
+  document.getElementById('a-res').value = a.result || '';
+  document.getElementById('a-link').value = a.link || '';
+  document.getElementById('a-notes').value = a.notes || '';
+  document.getElementById('a-lesson').value = a.lesson || '';
+}
+
 function saveA() {
   const a = {
-    id:uid(), date:document.getElementById('a-dt').value, pair:document.getElementById('a-pair').value,
+    id: editId || uid(),
+    date:document.getElementById('a-dt').value, pair:document.getElementById('a-pair').value,
     dir:document.getElementById('a-dir').value, qual:document.getElementById('a-qual').value,
     cat:document.getElementById('a-cat').value, rrt:parseFloat(document.getElementById('a-rrt').value)||null,
     en:parseFloat(document.getElementById('a-en').value)||null, sl:parseFloat(document.getElementById('a-sl').value)||null,
@@ -819,7 +955,10 @@ function saveA() {
     result:document.getElementById('a-res').value, link:document.getElementById('a-link').value,
     notes:document.getElementById('a-notes').value, lesson:document.getElementById('a-lesson').value,
   };
-  anas.unshift(a); save(); closeM('m-ana'); renderAna();
+  if (editId) { const i = anas.findIndex(x => x.id === editId); if (i !== -1) anas[i] = a; }
+  else anas.unshift(a);
+  editId = null;
+  save(); closeM('m-ana'); renderAna();
 }
 
 function delA(id) {
@@ -945,7 +1084,10 @@ function renderAna() {
         <div style="text-align:right;min-width:80px">
           ${tagRes(a.result)}
           ${a.rrr ? '<div style="margin-top:5px">'+rrHtml(a.rrr)+'</div>' : ''}
-          <button class="btn btn-sm btn-del" style="margin-top:8px" onclick="delA('${a.id}')"><i class="ti ti-trash"></i></button>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
+            <button class="btn btn-sm" onclick="openA('${a.id}')"><i class="ti ti-edit"></i></button>
+            <button class="btn btn-sm btn-del" onclick="delA('${a.id}')"><i class="ti ti-trash"></i></button>
+          </div>
         </div>
       </div>`).join('');
 }
@@ -1152,6 +1294,7 @@ function updateDate() {
 }
 
 populateYearSelects();
+populatePairSelects();
 updateDate();
 renderDash();
 </script>
