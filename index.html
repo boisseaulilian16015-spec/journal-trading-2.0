@@ -174,46 +174,72 @@ label{font-size:10px;font-weight:600;font-family:var(--fm);letter-spacing:.07em;
 a.tv-link{display:inline-flex;align-items:center;gap:3px;font-family:var(--fm);font-size:10px;color:var(--acc-l);text-decoration:none;}
 a.tv-link:hover{text-decoration:underline;}
 
-/* MONTHLY */
-.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:20px;}
-.month-card{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r12);padding:16px 18px;transition:border-color .15s;}
-.month-card:hover{border-color:var(--line2);}
-.month-card.best{border-color:rgba(45,204,138,0.3);}
-.month-card.worst{border-color:rgba(240,91,91,0.3);}
-.month-card.current{border-color:rgba(91,106,240,0.3);}
-.month-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.month-name{font-family:var(--fm);font-size:13px;font-weight:500;color:var(--t1);}
-.month-badge{font-size:9px;font-weight:600;font-family:var(--fm);padding:2px 7px;border-radius:3px;letter-spacing:.05em;}
-.mb-best{background:var(--g-s);color:var(--g);border:1px solid var(--g-b);}
-.mb-worst{background:var(--r-s);color:var(--r);border:1px solid var(--r-b);}
-.mb-current{background:var(--acc-s);color:var(--acc-l);border:1px solid rgba(91,106,240,0.3);}
-.month-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-.mk{background:var(--bg2);border-radius:var(--r8);padding:8px 10px;}
-.mk-l{font-size:9px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
-.mk-v{font-family:var(--fm);font-size:15px;font-weight:500;color:var(--t1);}
+/* ═══ MONTHLY — PREMIUM ═══ */
+.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:20px;}
+.month-card{position:relative;background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:transform .25s cubic-bezier(.4,0,.2,1),border-color .25s,box-shadow .25s;overflow:hidden;}
+.month-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;transition:opacity .3s;}
+.month-card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 12px 32px rgba(0,0,0,0.4);}
+.month-card:hover::before{opacity:.6;}
+.month-card.best{border-color:rgba(45,204,138,0.35);box-shadow:0 0 0 1px rgba(45,204,138,0.1),0 8px 24px rgba(45,204,138,0.08);}
+.month-card.best::before{background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.7;}
+.month-card.worst{border-color:rgba(240,91,91,0.35);box-shadow:0 0 0 1px rgba(240,91,91,0.1),0 8px 24px rgba(240,91,91,0.08);}
+.month-card.worst::before{background:linear-gradient(90deg,transparent,var(--r),transparent);opacity:.7;}
+.month-card.current{border-color:rgba(91,106,240,0.4);box-shadow:0 0 0 1px rgba(91,106,240,0.12),0 8px 24px rgba(91,106,240,0.1);}
+.month-card.current::before{opacity:.8;}
+.month-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.month-name{font-family:var(--fm);font-size:14px;font-weight:500;color:var(--t1);letter-spacing:-.01em;}
+.month-badge{font-size:8px;font-weight:600;font-family:var(--fm);padding:3px 9px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;}
+.mb-best{background:var(--g-s);color:var(--g);border:1px solid var(--g-b);box-shadow:0 0 12px rgba(45,204,138,0.2);}
+.mb-worst{background:var(--r-s);color:var(--r);border:1px solid var(--r-b);box-shadow:0 0 12px rgba(240,91,91,0.2);}
+.mb-current{background:var(--acc-s);color:var(--acc-l);border:1px solid rgba(91,106,240,0.3);box-shadow:0 0 12px rgba(91,106,240,0.2);}
+.month-pnl-hero{font-family:var(--fm);font-size:30px;font-weight:500;line-height:1;letter-spacing:-.03em;margin-bottom:14px;}
+.month-pnl-hero.pos{color:var(--g);text-shadow:0 0 24px rgba(45,204,138,0.3);}
+.month-pnl-hero.neg{color:var(--r);text-shadow:0 0 24px rgba(240,91,91,0.3);}
+.month-pnl-hero.neu{color:var(--t2);}
+.month-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+.mk{background:rgba(255,255,255,0.02);border:1px solid var(--line);border-radius:10px;padding:9px 10px;transition:background .2s;}
+.mk:hover{background:rgba(255,255,255,0.04);}
+.mk-l{font-size:8px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;}
+.mk-v{font-family:var(--fm);font-size:15px;font-weight:500;color:var(--t1);letter-spacing:-.01em;}
 .mk-v.pos{color:var(--g);}.mk-v.neg{color:var(--r);}.mk-v.acc{color:var(--acc-l);}
-.month-prog{margin-top:8px;}
-.month-prog-row{display:flex;justify-content:space-between;margin-bottom:4px;}
-.month-prog-l{font-size:9px;font-family:var(--fm);color:var(--t3);}
-.month-prog-r{font-size:9px;font-family:var(--fm);color:var(--t2);}
-.month-tbl-wrap{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r12);overflow:hidden;margin-bottom:20px;}
+.month-prog{margin-top:10px;}
+.month-prog-row{display:flex;justify-content:space-between;margin-bottom:6px;align-items:center;}
+.month-prog-l{font-size:9px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.05em;}
+.month-prog-r{font-size:10px;font-family:var(--fm);color:var(--t2);font-weight:500;}
+.month-prog .prog-wrap{height:5px;border-radius:10px;background:rgba(255,255,255,0.04);}
+.month-prog .prog-fill{background:linear-gradient(90deg,var(--acc),var(--acc-l));box-shadow:0 0 8px rgba(91,106,240,0.4);}
+.wlbe-bar{display:flex;height:6px;border-radius:10px;overflow:hidden;margin-top:4px;background:rgba(255,255,255,0.03);}
+.wlbe-seg{height:100%;transition:width .5s;}
+.month-tbl-wrap{background:linear-gradient(160deg,var(--bg1),var(--bg2));border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,0.2);}
 
-/* ANNUAL */
-.annual-hero{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r12);padding:24px;margin-bottom:20px;}
-.annual-year{font-family:var(--fm);font-size:48px;font-weight:500;color:var(--t3);line-height:1;margin-bottom:4px;}
-.annual-pnl{font-family:var(--fm);font-size:32px;font-weight:500;line-height:1;margin-bottom:16px;}
-.annual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
-.ag-item{background:var(--bg2);border-radius:var(--r8);padding:12px;}
-.ag-l{font-size:9px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;}
-.ag-v{font-family:var(--fm);font-size:18px;font-weight:500;color:var(--t1);}
+/* ═══ ANNUAL — PREMIUM ═══ */
+.annual-hero{position:relative;background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 60%,rgba(91,106,240,0.06) 100%);border:1px solid var(--line2);border-radius:20px;padding:32px;margin-bottom:20px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.3);}
+.annual-hero::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(91,106,240,0.08) 0%,transparent 70%);pointer-events:none;}
+.annual-hero::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(91,106,240,0.5),transparent);}
+.annual-year{font-family:var(--fm);font-size:56px;font-weight:600;background:linear-gradient(180deg,var(--t2),var(--t3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:6px;letter-spacing:-.04em;position:relative;}
+.annual-pnl{font-family:var(--fm);font-size:42px;font-weight:600;line-height:1;margin-bottom:24px;letter-spacing:-.04em;position:relative;}
+.annual-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px;position:relative;}
+.ag-item{background:rgba(255,255,255,0.025);border:1px solid var(--line);border-radius:12px;padding:14px;transition:transform .2s,background .2s,border-color .2s;}
+.ag-item:hover{transform:translateY(-2px);background:rgba(255,255,255,0.05);border-color:var(--line2);}
+.ag-l{font-size:8px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.ag-v{font-family:var(--fm);font-size:20px;font-weight:500;color:var(--t1);letter-spacing:-.02em;}
 
 .year-sel-row{display:flex;align-items:center;gap:8px;margin-bottom:20px;}
 .year-label{font-size:10px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.07em;}
 
-.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:16px;}
-.bc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
-.bc-bar{width:100%;border-radius:3px 3px 0 0;min-height:3px;transition:height .4s;}
-.bc-lbl{font-size:9px;font-family:var(--fm);color:var(--t3);}
+/* ═══ BAR CHART — PREMIUM ═══ */
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:20px;padding:0 4px;position:relative;}
+.bc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;position:relative;cursor:default;}
+.bc-track{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0;}
+.bc-bar{width:70%;max-width:32px;border-radius:6px 6px 2px 2px;min-height:4px;transition:height .6s cubic-bezier(.34,1.56,.64,1),filter .2s,transform .2s;position:relative;}
+.bc-bar.pos{background:linear-gradient(180deg,var(--g),rgba(45,204,138,0.4));box-shadow:0 0 16px rgba(45,204,138,0.25);}
+.bc-bar.neg{background:linear-gradient(180deg,rgba(240,91,91,0.4),var(--r));box-shadow:0 0 16px rgba(240,91,91,0.25);}
+.bc-bar.neu{background:linear-gradient(180deg,var(--bg4),var(--bg3));}
+.bc-col:hover .bc-bar{filter:brightness(1.2);transform:scaleX(1.08);}
+.bc-val{position:absolute;top:-2px;left:50%;transform:translate(-50%,-100%);font-family:var(--fm);font-size:9px;font-weight:500;color:var(--t2);opacity:0;transition:opacity .2s;white-space:nowrap;pointer-events:none;background:var(--bg3);padding:2px 6px;border-radius:4px;border:1px solid var(--line2);}
+.bc-col:hover .bc-val{opacity:1;}
+.bc-lbl{font-size:9px;font-family:var(--fm);color:var(--t3);text-transform:uppercase;letter-spacing:.04em;flex-shrink:0;}
+.bc-col.active .bc-lbl{color:var(--acc-l);font-weight:500;}
 
 .gap20{margin-bottom:20px;}
 .gap12{margin-bottom:12px;}
@@ -225,8 +251,9 @@ a.tv-link:hover{text-decoration:underline;}
   .day-grid{grid-template-columns:repeat(3,1fr);}
   .month-grid{grid-template-columns:1fr;}
   .nav-center .nav-btn span{display:none;}
-  .annual-year{font-size:32px;}
-  .annual-pnl{font-size:22px;}
+  .annual-year{font-size:38px;}
+  .annual-pnl{font-size:28px;}
+  .month-kpis{grid-template-columns:1fr 1fr 1fr;}
 }
 </style>
 </head>
@@ -302,14 +329,17 @@ a.tv-link:hover{text-decoration:underline;}
       </div>
       <div id="pairs-list"></div>
     </div>
-    <div class="inner-card"><h4><i class="ti ti-info-circle"></i>Comment ça marche</h4>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-        <div class="rule"><span class="rule-num">→</span>Tape le nom de ta paire (ex: XAU/USD) dans le champ à gauche</div>
-        <div class="rule"><span class="rule-num">→</span>Appuie sur Entrée ou clique Ajouter</div>
-        <div class="rule"><span class="rule-num">→</span>La paire apparaît automatiquement dans tous les menus du journal</div>
-        <div class="rule"><span class="rule-num">→</span>Elle est sauvegardée pour toujours dans ton navigateur</div>
-        <div class="rule"><span class="rule-num">→</span>Les paires "défaut" ne peuvent pas être supprimées</div>
-        <div class="rule"><span class="rule-num">→</span>Tes paires custom survivent aux mises à jour du journal</div>
+    <div class="inner-card"><h4><i class="ti ti-database-export"></i>Sauvegarde &amp; transfert</h4>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:12px;line-height:1.4">Exporte toutes tes données (trades, analyses, backtests, paires) dans un fichier. Garde-le comme sauvegarde, ou importe-le sur un autre ordinateur pour tout transférer.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-pri btn-sm" onclick="exportData()"><i class="ti ti-download"></i>Exporter mes données</button>
+        <button class="btn btn-sm" onclick="document.getElementById('import-file').click()"><i class="ti ti-upload"></i>Importer un fichier</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+      <div id="backup-msg" style="font-size:11px;font-family:var(--fm);margin-top:10px;display:none"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+        <div class="rule" style="margin-bottom:4px"><span class="rule-num">!</span>Fais un export régulièrement = sauvegarde de sécurité</div>
+        <div class="rule"><span class="rule-num">!</span>L'import remplace toutes les données actuelles</div>
       </div>
     </div>
   </div>
@@ -467,7 +497,7 @@ a.tv-link:hover{text-decoration:underline;}
   <div class="sec"><span class="sec-title">Progression mois par mois</span></div>
   <div class="inner-card gap20">
     <h4><i class="ti ti-chart-line"></i>P&L cumulé sur l'année</h4>
-    <div class="bar-chart" id="ann-chart" style="height:100px"></div>
+    <div class="bar-chart" id="ann-chart"></div>
   </div>
 
   <div class="sec" style="margin-top:20px"><span class="sec-title">Récapitulatif par mois</span></div>
@@ -494,16 +524,27 @@ a.tv-link:hover{text-decoration:underline;}
   <div class="modal">
     <div class="modal-hd"><div class="modal-title" id="m-trade-title">Nouveau trade</div><button class="btn btn-sm" onclick="closeM('m-trade')"><i class="ti ti-x"></i></button></div>
     <div class="modal-body">
-      <div style="font-size:10px;font-weight:600;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-l);margin-bottom:10px">Checklist pré-entrée</div>
+      <div style="font-size:10px;font-weight:600;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--acc-l);margin-bottom:4px">Checklist pré-entrée — 4 filtres</div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:12px;line-height:1.4">Technique = SI un setup existe · Fondamental = à quel risque · Calendrier + Géopolitique = si le timing est sûr. Un seul feu rouge sur calendrier/géopolitique → je passe.</div>
       <div class="chklist" id="chk">
+        <div style="font-size:9px;font-weight:600;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--bl);margin:4px 0 2px;display:flex;align-items:center;gap:5px"><i class="ti ti-chart-candle" style="font-size:11px"></i>1 · Technique</div>
         <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Biais H4 confirmé — rejet de zone + clôture bougie validée</span></div>
         <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Structure H1 identifiée — H/H ou H/L clairement marqué</span></div>
         <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>M15 — trendline cassée + BOS confirmé + cassure EMA 50</span></div>
         <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Clôture de bougie M15 attendue avant entrée</span></div>
-        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>SL placé au-dessus du dernier H/H M15</span></div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>SL structurel placé (au-delà du dernier H/H ou L/L M15)</span></div>
         <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>R:R minimum 1:2 vérifié</span></div>
-        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Aucune news impactante dans les 30 prochaines minutes</span></div>
-        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Aucun trade déjà ouvert — règle 1 simultané respectée</span></div>
+        <div style="font-size:9px;font-weight:600;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--am);margin:10px 0 2px;display:flex;align-items:center;gap:5px"><i class="ti ti-world" style="font-size:11px"></i>2 · Fondamental — détermine le risque</div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Setup aligné avec le biais fondamental de la paire (RBA/BCE/BoE, DXY) — sinon risque réduit</span></div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>DXY vérifié (avant tout achat EUR / AUD ou vente USD/CAD)</span></div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Moins de 3 facteurs défavorables identifiés (sinon je passe)</span></div>
+        <div style="font-size:9px;font-weight:600;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--r);margin:10px 0 2px;display:flex;align-items:center;gap:5px"><i class="ti ti-calendar-event" style="font-size:11px"></i>3 · Calendrier — feu rouge = je passe</div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Aucune news rouge sur la paire dans les 2 prochaines heures (NFP, PIB, CPI, banque centrale)</span></div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Hors plage morte 20h–01h UTC+2 (faible liquidité / stop hunts)</span></div>
+        <div style="font-size:9px;font-weight:600;font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--r);margin:10px 0 2px;display:flex;align-items:center;gap:5px"><i class="ti ti-alert-triangle" style="font-size:11px"></i>4 · Géopolitique — feu rouge = je passe</div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Check news Iran / Ormuz / Trump effectué — rien qui vient de sortir</span></div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Aucun spike &gt; 20 pips dans les 30 dernières minutes (sinon j'attends 30-45 min)</span></div>
+        <div class="chk-item" onclick="togChk(this)"><i class="ti ti-square"></i><span>Aucun trade corrélé déjà ouvert (ex : EUR/USD + AUD/USD même sens)</span></div>
       </div>
       <div class="fg">
         <div class="fgrp"><label>Date &amp; heure</label><input type="datetime-local" id="t-dt"></div>
@@ -670,6 +711,70 @@ const save = () => {
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const MONTHS_SHORT = ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'];
+
+function showBackupMsg(text, ok) {
+  const el = document.getElementById('backup-msg');
+  el.style.display = 'block';
+  el.style.color = ok ? 'var(--g)' : 'var(--r)';
+  el.textContent = text;
+  setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+
+function exportData() {
+  const data = {
+    version: 1,
+    exported: new Date().toISOString(),
+    trades: JSON.parse(localStorage.getItem('tlp_trades') || '[]'),
+    anas: JSON.parse(localStorage.getItem('tlp_anas') || '[]'),
+    bts: JSON.parse(localStorage.getItem('tlp_bts') || '[]'),
+    pairs: JSON.parse(localStorage.getItem('tlp_pairs') || '[]'),
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = url;
+  a.download = `tradelog-sauvegarde-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showBackupMsg('✓ Sauvegarde téléchargée (' + data.trades.length + ' trades, ' + data.anas.length + ' analyses, ' + data.bts.length + ' backtests)', true);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.trades && !data.anas && !data.bts) {
+        showBackupMsg('✗ Fichier invalide — ce n\'est pas une sauvegarde TradeLog', false);
+        return;
+      }
+      const nbT = (data.trades||[]).length, nbA = (data.anas||[]).length, nbB = (data.bts||[]).length;
+      if (!confirm(`Importer ${nbT} trades, ${nbA} analyses et ${nbB} backtests ?\n\n⚠️ Cela REMPLACE toutes tes données actuelles.`)) {
+        event.target.value = '';
+        return;
+      }
+      if (data.trades) localStorage.setItem('tlp_trades', JSON.stringify(data.trades));
+      if (data.anas) localStorage.setItem('tlp_anas', JSON.stringify(data.anas));
+      if (data.bts) localStorage.setItem('tlp_bts', JSON.stringify(data.bts));
+      if (data.pairs) localStorage.setItem('tlp_pairs', JSON.stringify(data.pairs));
+      trades = JSON.parse(localStorage.getItem('tlp_trades') || '[]');
+      anas = JSON.parse(localStorage.getItem('tlp_anas') || '[]');
+      bts = JSON.parse(localStorage.getItem('tlp_bts') || '[]');
+      customPairs = JSON.parse(localStorage.getItem('tlp_pairs') || '[]');
+      populateYearSelects();
+      populatePairSelects();
+      renderDash();
+      showBackupMsg('✓ Import réussi ! ' + nbT + ' trades restaurés', true);
+    } catch (err) {
+      showBackupMsg('✗ Erreur de lecture du fichier', false);
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
 
 function addPairFromInput() {
   const input = document.getElementById('new-pair-input');
@@ -1186,8 +1291,10 @@ function renderMonthly() {
   const maxAbs = Math.max(...spm.map(s => Math.abs(s.totalPnl)), 0.01);
   document.getElementById('mo-chart').innerHTML = spm.map(s => {
     const pct = Math.abs(s.totalPnl) / maxAbs * 100;
-    const col = s.totalPnl > 0 ? 'var(--g)' : s.totalPnl < 0 ? 'var(--r)' : 'var(--t3)';
-    return `<div class="bc-col" title="${s.label}: ${(s.totalPnl>=0?'+':'') + s.totalPnl.toFixed(2)}%"><div class="bc-bar" style="height:${pct}%;background:${col}"></div><span class="bc-lbl">${s.key.slice(5)}</span></div>`;
+    const cls = s.totalPnl > 0 ? 'pos' : s.totalPnl < 0 ? 'neg' : 'neu';
+    const isCur = s.key === nowKey;
+    const val = (s.totalPnl>=0?'+':'') + s.totalPnl.toFixed(2) + '%';
+    return `<div class="bc-col ${isCur?'active':''}"><div class="bc-track"><div class="bc-bar ${cls}" style="height:${pct}%"><span class="bc-val">${val}</span></div></div><span class="bc-lbl">${s.key.slice(5)}</span></div>`;
   }).join('');
   document.getElementById('mo-tbl').innerHTML = spm.map(s => {
     const isCur = s.key === nowKey;
@@ -1214,21 +1321,27 @@ function renderMonthly() {
     if (isBest) { cls = 'best'; badge = '<span class="month-badge mb-best">Meilleur</span>'; }
     else if (isWorst) { cls = 'worst'; badge = '<span class="month-badge mb-worst">Pire</span>'; }
     else if (isCur) { cls = 'current'; badge = '<span class="month-badge mb-current">En cours</span>'; }
-    const pc = s.totalPnl > 0 ? 'pos' : s.totalPnl < 0 ? 'neg' : 'acc';
+    const pc = s.totalPnl > 0 ? 'pos' : s.totalPnl < 0 ? 'neg' : 'neu';
+    const totClosed = s.wins + s.losses + s.bes;
+    const wPct = totClosed ? s.wins/totClosed*100 : 0;
+    const lPct = totClosed ? s.losses/totClosed*100 : 0;
+    const bePct = totClosed ? s.bes/totClosed*100 : 0;
     return `<div class="month-card ${cls}">
       <div class="month-hd"><span class="month-name">${s.label}</span>${badge}</div>
+      <div class="month-pnl-hero ${pc}">${(s.totalPnl>=0?'+':'')+s.totalPnl.toFixed(2)}%</div>
       <div class="month-kpis">
-        <div class="mk"><div class="mk-l">P&L</div><div class="mk-v ${pc}">${(s.totalPnl>=0?'+':'')+s.totalPnl.toFixed(2)}%</div></div>
         <div class="mk"><div class="mk-l">Winrate</div><div class="mk-v">${s.wr !== null ? s.wr+'%' : '—'}</div></div>
         <div class="mk"><div class="mk-l">Trades</div><div class="mk-v">${s.total}</div></div>
-        <div class="mk"><div class="mk-l">R:R moyen</div><div class="mk-v">${s.avgRr ? '1:'+s.avgRr.toFixed(2) : '—'}</div></div>
+        <div class="mk"><div class="mk-l">R:R</div><div class="mk-v">${s.avgRr ? '1:'+s.avgRr.toFixed(2) : '—'}</div></div>
       </div>
       <div class="month-prog">
         <div class="month-prog-row"><span class="month-prog-l">Plan respecté</span><span class="month-prog-r">${s.planRate !== null ? s.planRate+'%' : '—'}</span></div>
         <div class="prog-wrap"><div class="prog-fill" style="width:${s.planRate||0}%"></div></div>
-        <div class="month-prog-row" style="margin-top:8px">
-          <span class="month-prog-l">W ${s.wins} / L ${s.losses} / BE ${s.bes}</span>
-          <span class="month-prog-r">${s.esp !== null ? s.esp.toFixed(2)+'R' : '—'}</span>
+        <div class="month-prog-row" style="margin-top:10px"><span class="month-prog-l">W ${s.wins} · L ${s.losses} · BE ${s.bes}</span><span class="month-prog-r">${s.esp !== null ? s.esp.toFixed(2)+'R' : '—'}</span></div>
+        <div class="wlbe-bar">
+          <div class="wlbe-seg" style="width:${wPct}%;background:var(--g)"></div>
+          <div class="wlbe-seg" style="width:${lPct}%;background:var(--r)"></div>
+          <div class="wlbe-seg" style="width:${bePct}%;background:var(--am)"></div>
         </div>
       </div>
     </div>`;
@@ -1266,7 +1379,7 @@ function renderAnnual() {
   const chartData = spm.map(s => { cumul += s.totalPnl; return { label:s.label, val:cumul }; });
   const maxAbs = Math.max(...chartData.map(d => Math.abs(d.val)), 0.01);
   document.getElementById('ann-chart').innerHTML = chartData.length
-    ? chartData.map(d => { const pct = Math.abs(d.val)/maxAbs*100; const col = d.val>0?'var(--g)':d.val<0?'var(--r)':'var(--t3)'; return `<div class="bc-col" title="${d.label}: ${(d.val>=0?'+':'')+d.val.toFixed(2)}%"><div class="bc-bar" style="height:${pct}%;background:${col}"></div><span class="bc-lbl">${d.label}</span></div>`; }).join('')
+    ? chartData.map(d => { const pct = Math.abs(d.val)/maxAbs*100; const cls = d.val>0?'pos':d.val<0?'neg':'neu'; const val = (d.val>=0?'+':'')+d.val.toFixed(2)+'%'; return `<div class="bc-col"><div class="bc-track"><div class="bc-bar ${cls}" style="height:${pct}%"><span class="bc-val">${val}</span></div></div><span class="bc-lbl">${d.label}</span></div>`; }).join('')
     : '<p style="font-size:12px;color:var(--t3)">Pas encore de données.</p>';
   document.getElementById('ann-tbl').innerHTML = !spm.length
     ? '<tr><td colspan="8"><div class="empty"><i class="ti ti-calendar-stats"></i><p>Pas encore de données.</p></div></td></tr>'
